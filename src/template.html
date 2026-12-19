@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080719"><title>Track Master 4000 — Free audio mastering</title>
+<meta name="description" content="Master your music locally. Compare the original with your master and export 24-bit WAV files."><!--manifest-->
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101010;color:#f6f4f0;font:15px/1.5 Arial,Helvetica,sans-serif;--accent:#ffa072;--soft:#aba9a4;--line:#343332}button,select,input{font:inherit;color:inherit;accent-color:var(--accent)}button,select{cursor:pointer;border:1px solid var(--line);border-radius:11px;background:#232322;padding:10px 16px;transition:background .15s,transform .15s}button:hover:enabled,select:hover{background:#323130;transform:translateY(-1px)}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid #ffc395}button.primary,.on{background:var(--accent);border-color:transparent;color:#211509;font-weight:600}button.primary:hover:enabled,.on:hover:enabled{background:#ffbb98}header,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer,#studio{width:min(1190px,92%);margin:auto}header{height:86px;border-bottom:1px solid #ffffff15}header strong{font-size:30px;letter-spacing:-1.6px}svg{vertical-align:middle}small,footer,.dim,label{color:var(--soft);font-size:14px}.mono{font:12px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.04em}.grow{flex:1}.link{background:none;border:0;padding:8px;color:#dad7d1}.dot{display:inline-block;background:#a5dda9;width:7px;height:7px;border-radius:20px;margin-right:8px}
+#landing{text-align:center;position:relative;isolation:isolate;overflow:hidden;padding:clamp(54px,9vh,132px) 0 70px;min-height:calc(100svh - 160px)}
+#art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+h1{font-size:clamp(48px,7vw,107px);line-height:1.04;letter-spacing:-.077em;font-weight:550;margin:22px auto 16px}em{color:var(--accent);font-style:normal}#landing p{color:#c3bfb9;font-size:clamp(16px,1.4vw,21px);margin:0 auto;width:90%;letter-spacing:-.02em}
+#drop{background:linear-gradient(145deg,#292523f5,#191919f7);border:1px dashed #997360;box-shadow:0 16px 70px #08050470;max-width:510px;width:89%;margin:55px auto 18px;display:grid;justify-items:center;gap:12px;padding:35px 20px;border-radius:23px}
+#drop:hover,body.drag #drop{background:#302722;border-color:var(--accent)}
+#drop b{font-size:21px;letter-spacing:-.04em}#drop span{font-size:15px;background:var(--accent);color:#28180f;border-radius:25px;padding:11px 26px;font-weight:bold;margin:5px 0}
+footer{min-height:74px;border-top:1px solid #ffffff15;font-size:13px}dialog{background:#1b1b1b;color:white;max-width:min(500px,92%);padding:30px;border-radius:20px;border:1px solid #444}dialog::backdrop{background:#000b}dialog p{color:#cfccc8}
+#studio{margin:32px auto;display:grid;grid-template-columns:26% minmax(0,1fr);gap:18px}
+[hidden]{display:none!important}.card{background:#191919;border-radius:19px;border:1px solid #ffffff12;padding:22px;min-width:0}.card+.card{margin-top:16px}
+h2{font-size:20px;letter-spacing:-.045em;line-height:1.3;margin:0;overflow-wrap:anywhere}#add{width:100%;border:1px dashed #706058;color:var(--accent);margin:20px 0}#list{max-height:430px;overflow:auto}.track{display:flex;align-items:center;margin-bottom:8px;border-radius:10px}.track.active{background:#392820}.track button{background:none;border:none;text-align:left;padding:10px}.track button:first-child{min-width:0;flex:1}.track b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track small{font-size:12px;color:#d3a789}#batch{width:100%;margin-top:16px}
+#wave{width:100%;height:150px;display:block;background:#101010;margin:12px 0;cursor:crosshair;border-radius:10px;touch-action:pan-y}#play{border-radius:50%;width:46px;height:46px;font-size:17px;padding:0}
+#transport{gap:7px}#transport button:not(#play){font-size:13px;padding:9px 11px}#controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0}select{width:100%;display:block;margin-top:6px;color:white}#custom{width:100%}#info{margin-top:12px;overflow-wrap:anywhere}summary{cursor:pointer;color:var(--accent)}#report{white-space:pre-line}#banner{position:fixed;inset:12px;border-radius:20px;border:2px dashed var(--accent);background:#201c19ec;display:none;place-items:center;z-index:10;font-size:28px;pointer-events:none}.drag #banner{display:grid}
+@media(max-width:850px){#studio{grid-template-columns:100%;margin:18px auto}.card{padding:16px}#list{max-height:140px}#controls{grid-template-columns:1fr 1fr;gap:10px}header{height:70px}header small{display:none}#landing{padding:70px 0 48px}#drop{margin-top:42px}#wave{height:110px}.row{gap:8px}#transport .grow{display:none}select,button{padding:9px}footer{padding:15px 0;gap:6px}#batch,#add{margin:10px 0}#landing h1{max-width:94%}#landing p{max-width:340px}}
+#play:empty:after{content:'';display:block;margin:auto;width:0;height:0;border-left:13px solid #211509;border-top:8px solid transparent;border-bottom:8px solid transparent;transform:translateX(2px)}
+@media(max-width:600px){#transport .grow{display:block;flex-basis:100%;height:0}#titlebar{flex-basis:100%}#studio{margin:12px auto}aside.card{padding:12px}aside.card p{margin:6px 0}#list{max-height:112px}.track button{padding:6px 10px}.track{margin-bottom:3px}#add,#batch{margin:7px 0}#transport button:not(#play){padding:9px 8px}#landing h1{max-width:330px;font-size:56px}}
+@font-face{font-family:Orbit;src:url(data:font/ttf;base64,FONT_DATA) format('truetype');font-weight:900}
+body{background:#080719;color:#f6f3ff;--accent:#65f9ef;--soft:#bab7d8;--line:#393657}
+header{height:74px}header strong,h1,h2{font-family:Orbit,sans-serif;font-weight:900}
+header strong{font-size:clamp(13px,1.5vw,19px);text-transform:uppercase;letter-spacing:-.04em;transform:skew(-10deg)}
+header b{color:#ff63ba}.dot{background:var(--accent);box-shadow:0 0 9px var(--accent)}
+.mono,footer,small,#landing p,summary{font-family:Menlo,Consolas,monospace}
+#landing{min-height:calc(100svh - 148px);padding:clamp(95px,17vh,200px) 0 68px}
+#landing .mono{letter-spacing:.28em;color:#a6ffff;background:#0c0929dc;padding:6px 12px;font-weight:bold}
+h1,#landing h1{max-width:none;transform:skew(-11deg);font-size:min(7.5vw,115px);letter-spacing:-.064em;line-height:1.15;text-transform:uppercase;margin:16px auto 24px;filter:drop-shadow(0 4px #40226f) drop-shadow(0 0 14px #2c1268)}
+h1 span,h1 i{font-style:normal;display:inline-block;background:linear-gradient(#fff 8%,#b4d8ff 43%,#8ca4e5 49%,#3a266d 50%,#bfacff 65%,#fff 90%);background-clip:text;color:transparent;-webkit-text-stroke:1px #e8eaff}
+h1 i{background-image:linear-gradient(#fff3fb,#ff89db 38%,#ff219a 59%,#ff7b99);-webkit-text-stroke:1px #ffc3ec}
+#landing p{font-size:clamp(14px,1.2vw,17px);color:white;text-shadow:0 1px 5px #090024,0 0 10px #080520;max-width:680px;line-height:1.65}
+#drop{position:relative;background:linear-gradient(140deg,#171434f7,#0b0b23fa);border:1px solid #6be8f9;box-shadow:inset 0 0 25px #49f6ff0b,0 0 28px #53eaff25,0 15px 40px #03031795;border-radius:8px;max-width:485px;margin-top:44px;padding:31px 12px;gap:12px}
+#drop:before{content:'';position:absolute;inset:8px;pointer-events:none;border:1px dashed #53567a;border-radius:4px}
+#drop svg{stroke:var(--accent);filter:drop-shadow(0 0 7px #65f9ef7a)}
+#drop b{font-size:23px}
+#drop span,button.primary,.on{background:var(--accent);color:#090c23;border-radius:5px;box-shadow:0 3px #30868f}
+#drop:hover,body.drag #drop{background:#191839;border-color:white}
+button.primary:hover:enabled,.on:hover:enabled{background:#bcfffa}
+button,select{background:#242140;border-radius:6px}button:hover:enabled,select:hover{background:#343155}
+#studio{position:relative}body:has(#studio:not([hidden])){background:radial-gradient(ellipse at 75% 0%,#251246,transparent 70%),#080719}
+.card,dialog{background:linear-gradient(125deg,#18162e,#101026);border:1px solid #3c365c;border-radius:10px}
+h2{font-size:17px;letter-spacing:0}#titlebar{font:600 19px Arial,sans-serif}
+#add{border-color:#686094}#info{color:var(--accent)}.track.active{background:#34234c;box-shadow:inset 3px 0 #ff66b7}.track small{color:#c6a9ff}
+#wave{background:linear-gradient(#433f692d 1px,transparent 1px),linear-gradient(90deg,#433f692d 1px,transparent 1px),#09091c;background-size:26px 25px;border:1px solid #393655}
+#transport #play{border-radius:50%}#dry.on{background:#91adff}#delta.on{background:#ff77bf}
+#banner{background:#12102ef2}footer{font-size:12px}#landing .mono{font-size:12px}
+@media(max-width:700px){header{gap:7px}header svg{width:26px}header .link{font-size:12px;padding:4px}#landing{padding:90px 0 48px}#landing h1{font-size:10vw;line-height:1.02;margin:23px auto 18px}h1 i{display:block;width:100%;font-size:16vw}#landing p{max-width:335px}#drop{margin-top:30px}#landing .mono{font-size:10px}footer{font-size:11px}}
+#landing p span{background:#100b29dc;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:3px 8px}</style></head>
+<body>
+<header><svg width="42" height="32" viewBox="0 0 42 32" aria-hidden="true"><path fill="#65f9ef" d="M1 29L17 2h7L8 29zm11 0L28 2h7L19 29z"/><path fill="#ff63ba" d="M23 29l10-17 8 17z"/></svg><strong>Track Master <b>4000</b></strong><span class=grow></span><small><span class=dot></span>On-device processing</small><button class=link id=help>How it works</button></header>
+<input hidden id=files type=file multiple accept=".wav,.aif,.aiff,.mp3,.flac">
+<div id=banner>Drop to add tracks</div>
+<main id=landing><canvas id=art aria-hidden=true></canvas>
+<small class=mono>FREE AUDIO MASTERING</small>
+<h1><span>Track Master</span> <i>4000</i></h1>
+<p><span>Master your tracks locally. Export 24-bit WAVs for free.</span></p>
+<button id=drop><svg width="38" height="38" viewBox="0 0 32 32" stroke="#ffae83" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21V4m-7 7 7-7 7 7M4 20v5q0 3 3 3h18q3 0 3-3v-5"/></svg><b>Drop your tracks here</b><span>Choose audio files</span><small>WAV · AIFF · FLAC · MP3</small></button>
+</main>
+<main id=studio hidden>
+<aside class=card><div class=row><h2>Session</h2><span class=grow></span><small id=count></small></div>
+<button id=add>＋ Add tracks</button><div id=list></div><button id=batch disabled>Download all · ZIP</button><p><small>Closing this page clears the session. Save your masters first.</small></p></aside>
+<div><section class=card>
+<div class=row><h2 id=titlebar class=grow></h2><button class=primary id=save disabled>Download WAV ↓</button></div>
+<div class=mono id=info role=status></div>
+<canvas id=wave width=1800 height=300 tabindex=0 aria-label="Seek through audio with arrow keys"></canvas>
+<div id=transport class=row><button id=play class=primary aria-label="Play or pause"></button><span class=mono id=time></span><span class=grow></span><button id=dry>Original</button><button id=wet>Mastered</button><button id=delta title="Hear the level-matched master minus the original">Difference</button><label><input id=match type=checkbox checked> Match level</label></div>
+</section>
+<section class=card><div class=row><h2 class=grow>Master settings</h2><button id=reset class=link>Reset</button><button id=apply>Apply to all</button></div>
+<div id=controls></div><label id=extra hidden>Custom target <output id=target></output><input id=custom type=range min=-24 max=-7 step=.5 value=-12></label>
+<details><summary>Mastering analysis</summary><p class=mono id=report></p></details>
+</section></div></main>
+<footer><span>TM-4000 &nbsp; / &nbsp; WebAssembly</span><span class=grow></span><span>48 kHz &nbsp; · &nbsp; 24-bit stereo WAV</span><button class=link id=about>Privacy & credits</button></footer>
+<dialog id=guide><form method=dialog><button style="float:right">Close</button></form><div id=copy></div></dialog>
+<script id=worker type=text/plain>/*ENGINE*/</script>
+<script>/*APP*/</script></body></html>
